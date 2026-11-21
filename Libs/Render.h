@@ -1,5 +1,7 @@
 #pragma  once 
-
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 #include<iostream>
 #include<vector>
 #include<GL/glew.h>
@@ -73,8 +75,4 @@ struct Camera {
 
     
     void Move(GLFWwindow *window , GLuint ps ) ;
-    // static void Mouse_Pan(GLFWwindow *window , double xpos ,double ypos ) ;
-    // static void Mouse_Scroll(GLFWwindow* window, double xoffset, double yoffset);
 } ;
-extern Camera cam ;
-
