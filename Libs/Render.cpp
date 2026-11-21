@@ -11,6 +11,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
+Camera cam;
 
 Engine::Engine(){
     glfwInit(); 
@@ -22,6 +23,9 @@ Engine::Engine(){
 
     }
     glfwMakeContextCurrent(window);
+    glfwSetCursorPosCallback(window, Pan);
+    glfwSetScrollCallback(window,Scroll);
+    
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     if (glewInit()!=GLEW_OK){
         std::cout<<"GLEW INIT ERROR"<<"\n" ;
@@ -60,7 +64,7 @@ void Engine::draw(){
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
     glUseProgram(ps);
     glm::mat4 proj = glm::mat4(1.0f) ;
-    proj = glm::perspective(glm::radians(75.0f) ,static_cast<float>(640)  / static_cast<float>(480), 0.1f,100.0f);
+    proj = glm::perspective(glm::radians(cam.fov) ,static_cast<float>(640)  / static_cast<float>(480), 0.1f,100.0f);
     glUniformMatrix4fv(glGetUniformLocation(ps,"proj"),1,GL_FALSE,glm::value_ptr(proj)) ;
     
 }
@@ -141,4 +145,48 @@ void Camera::Move(GLFWwindow *window ,GLuint ps ){
         if (glfwGetKey(window,GLFW_KEY_D)==GLFW_PRESS){ camPos+=glm::normalize(glm::cross(camFront,camUp))*camSpeed ;}
         view = glm::lookAt(camPos,camPos+camFront,camUp);
         glUniformMatrix4fv(glGetUniformLocation(ps,"view"),1,GL_FALSE,glm::value_ptr(view));
+}
+void Pan(GLFWwindow* window, double xposIn, double yposIn){
+    float xpos = static_cast<float>(xposIn);
+    float ypos = static_cast<float>(yposIn);
+
+    if (cam.firstMouse)
+    {
+        cam.lastX = xpos;
+        cam.lastY = ypos;
+        cam.firstMouse = false;
+    }
+
+    float xoffset = xpos - cam.lastX;
+    float yoffset = cam.lastY - ypos; // reversed since y-coordinates go from bottom to top
+    cam.lastX = xpos;
+    cam.lastY = ypos;
+
+    float sensitivity = 0.1f; // change this value to your liking
+    xoffset *= sensitivity;
+    yoffset *= sensitivity;
+
+    cam.yaw += xoffset;
+    cam.pitch += yoffset;
+
+    // make sure that when pitch is out of bounds, screen doesn't get flipped
+    if (cam.pitch > 89.0f)
+        cam.pitch = 89.0f;
+    if (cam.pitch < -89.0f)
+        cam.pitch = -89.0f;
+
+    glm::vec3 front;
+    front.x = cos(glm::radians(cam.yaw)) * cos(glm::radians(cam.pitch));
+    front.y = sin(glm::radians(cam.pitch));
+    front.z = sin(glm::radians(cam.yaw)) * cos(glm::radians(cam.pitch));
+    cam.camFront = glm::normalize(front);
+}
+
+void Scroll(GLFWwindow* window, double xoffset, double yoffset)
+{
+    cam.fov -= (float)yoffset;
+    if (cam.fov < 1.0f)
+        cam.fov = 1.0f;
+    if (cam.fov > 45.0f)
+        cam.fov = 45.0f;
 }

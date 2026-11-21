@@ -10,9 +10,13 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp> 
 
+void Pan(GLFWwindow* window, double xpos, double ypos);
+void Scroll(GLFWwindow* window, double xoffset, double yoffset); // brute force not doin some complex shit 
+
+
 struct Engine {
-    const GLuint W = 640 ; 
-    const GLuint H =  480 ; 
+    const GLuint W = 800  ; 
+    const GLuint H = 600  ; 
     GLFWwindow *window = nullptr ;
     GLuint ps ;
     const char *vertex_shader = R"(
@@ -58,7 +62,7 @@ struct Platform {
 struct Camera {
     // Everythin with movement  
     glm::vec3 camPos = glm::vec3(.0f,5.0f,5.0f) ;
-    glm::vec3 camFront = glm::vec3(.0f,.0f,-3.0f);
+    glm::vec3 camFront = glm::vec3(.0f,.0f,-1.0f);
     glm::vec3 camUp = glm::vec3(.0f,1.f,0.0f);
     
     glm::mat4 view = glm::mat4(1.0f);
@@ -76,3 +80,4 @@ struct Camera {
     
     void Move(GLFWwindow *window , GLuint ps ) ;
 } ;
+extern Camera cam ;

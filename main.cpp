@@ -11,7 +11,7 @@
 int  main (){
     Engine Env ;
     Platform  plat ; 
-    Camera cam ;
+    
     Env.Ps() ;
     while (!glfwWindowShouldClose(Env.window)){
         Env.draw();
