@@ -1,17 +1,13 @@
 #include<iostream>
-#include<vector>
 #include<GL/glew.h>
-#include<GLFW/glfw3.h>
-#include<glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp> 
+#include<GLFW/glfw3.h> 
 #include "Libs/Render.h"
 
 
 int  main (){
     Engine Env ;
     Platform  plat ; 
-    
+
     Env.Ps() ;
     while (!glfwWindowShouldClose(Env.window)){
         Env.draw();

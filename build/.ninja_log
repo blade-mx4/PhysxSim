@@ -1,0 +1,5 @@
+# ninja log v7
+27	165	8176955696896273	C:/Users/blade_mx4/Documents/code/SIM++/build/CMakeFiles/cmake.verify_globs	6f6f8701eed414cb
+173	5224	8176955698340985	CMakeFiles/app.dir/main.cpp.obj	f5b0648e70d1caee
+187	13529	8176955698571014	CMakeFiles/app.dir/Libs/Render.cpp.obj	6b2fb6f62c96dd76
+13553	17342	8176955832176386	app.exe	a9bafbf556d08fd6

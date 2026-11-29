@@ -5,11 +5,11 @@
 #include<glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp> 
-#include<cmath>
 #include "Render.h"
 
-
 Camera cam;
+
+// ==================== Engine ================== //
 
 Engine::Engine(){
     glfwInit(); 
@@ -25,6 +25,7 @@ Engine::Engine(){
     glfwSetScrollCallback(window,Scroll);
     
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    glfwSwapInterval(0); // not sure if this is vsync 
     if (glewInit()!=GLEW_OK){
         std::cout<<"GLEW INIT ERROR"<<"\n" ;
         glfwTerminate();
@@ -58,11 +59,11 @@ GLuint Engine::Ps(){
 }
 
 void Engine::draw(){
-    // glClearColor(.2f,.2f,.2f,1.f);
+    glClearColor(.8f,1.f,1.f,1.f); // the teal or cyan color has good lighi 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
     glUseProgram(ps);
     glm::mat4 proj = glm::mat4(1.0f) ;
-    proj = glm::perspective(glm::radians(cam.fov) ,static_cast<float>(640)  / static_cast<float>(480), 0.1f,100.0f);
+    proj = glm::perspective(glm::radians(cam.fov) ,static_cast<float>(Engine::W)  / static_cast<float>(Engine::H), 0.1f,100.0f);
     glUniformMatrix4fv(glGetUniformLocation(ps,"proj"),1,GL_FALSE,glm::value_ptr(proj)) ;
     
 }
@@ -79,7 +80,7 @@ Platform::Platform() {
             -half, 0, -half,   half, 0, half,    -half, 0, half,
         };
         // engine.createVAO(VAO, VBO, vertices.data(), vertices.size());
-        vertexCount =vertices.size() / 3 ;
+        vertexCount = vertices.size() / 3 ;
         glGenBuffers(1,&VBO);
         glGenVertexArrays(1,&VAO);
 
@@ -129,16 +130,17 @@ void Platform::draw(GLuint ps){
     glDepthMask(GL_TRUE);
 }
 
+// ================ Cammera Based Function ================ //
 
 void Camera::Move(GLFWwindow *window ,GLuint ps ){
         GLfloat currentTime = static_cast<float>(glfwGetTime()) ;
         deltaTime = currentTime - lastFrame ;
         lastFrame = currentTime ;
-        GLfloat camSpeed = static_cast<float>(2.5*deltaTime);
+        GLfloat camSpeed = static_cast<float>(3.f*deltaTime);
     
         if (glfwGetKey(window ,GLFW_KEY_ESCAPE) == GLFW_PRESS){glfwSetWindowShouldClose(window,true);} 
-        if (glfwGetKey(window,GLFW_KEY_W) == GLFW_PRESS){camPos += camSpeed * camFront ; } 
-        if (glfwGetKey(window,GLFW_KEY_S) == GLFW_PRESS){camPos -= camSpeed * camFront ; }
+        if (glfwGetKey(window,GLFW_KEY_W)==GLFW_PRESS){camPos += camSpeed * camFront ; } 
+        if (glfwGetKey(window,GLFW_KEY_S)==GLFW_PRESS){camPos -= camSpeed * camFront ; }
         if (glfwGetKey(window,GLFW_KEY_A)==GLFW_PRESS){ camPos-=glm::normalize(glm::cross(camFront,camUp))*camSpeed ;}
         if (glfwGetKey(window,GLFW_KEY_D)==GLFW_PRESS){ camPos+=glm::normalize(glm::cross(camFront,camUp))*camSpeed ;}
         view = glm::lookAt(camPos,camPos+camFront,camUp);
@@ -180,11 +182,11 @@ void Pan(GLFWwindow* window, double xposIn, double yposIn){
     cam.camFront = glm::normalize(front);
 }
 
-void Scroll(GLFWwindow* window, double xoffset, double yoffset)
-{
+void Scroll(GLFWwindow* window, double xoffset, double yoffset){
     cam.fov -= (float)yoffset;
     if (cam.fov < 1.0f)
         cam.fov = 1.0f;
     if (cam.fov > 45.0f)
         cam.fov = 45.0f;
 }
+

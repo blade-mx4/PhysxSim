@@ -1,46 +1,44 @@
 #pragma  once 
 #include<iostream>
-#include<vector>
 #include<GL/glew.h>
 #include<GLFW/glfw3.h>
 #include<glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp> 
+/*
+Would probably move to classes 
+*/
 
 void Pan(GLFWwindow* window, double xpos, double ypos);
 void Scroll(GLFWwindow* window, double xoffset, double yoffset); // brute force not doin some complex shit 
 
-
 struct Engine {
-    const GLuint W = 800  ; 
-    const GLuint H = 600  ; 
+    static const GLuint W = 800  ; 
+    static const GLuint H = 600  ; 
     GLFWwindow *window = nullptr ;
     GLuint ps ;
     const char *vertex_shader = R"(
         #version 330 core 
-        layout(location=0) in vec3 Pos ;
+        layout(location = 0) in vec3 Pos ;
+        // layout(location = 1) in vec3 Normal ; 
+        // out vec3 
         uniform mat4 model , proj , view ;
-        void main (){
-        
+        void main (){        
             gl_Position = proj*view*model*vec4(Pos,1.0f) ;
         }
-    
     )" ;
-
     const char *frag_shader = R"(
         #version 330 core 
         out vec4 Color ;
         uniform vec4 grid_color ; // using uniform wont kill me 
+
         void main (){
             Color = grid_color ;
         }
-    
     )" ;
-    
+
     Engine() ;
-
     GLuint Ps() ; // compilin of all shaders from program shader to vertex and frag shader 
-
     void draw() ;
     
 } ;
@@ -58,6 +56,10 @@ struct Platform {
 
 struct Camera {
     // Everythin with movement  
+    /*
+So currently i dont really like the mouse and the movement around the env 
+SO when am cracked enough i would change it 
+    */
     glm::vec3 camPos = glm::vec3(.0f,5.0f,5.0f) ;
     glm::vec3 camFront = glm::vec3(.0f,.0f,-1.0f);
     glm::vec3 camUp = glm::vec3(.0f,1.f,0.0f);
@@ -77,4 +79,6 @@ struct Camera {
     
     void Move(GLFWwindow *window , GLuint ps ) ;
 } ;
+
+
 extern Camera cam ;
