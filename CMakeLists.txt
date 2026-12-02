@@ -13,7 +13,7 @@ endif()
 find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(GLEW REQUIRED)
-find_package(glm CONFIG QUIET)   # optional: skipped if glm is vendored inside Libs/
+find_package(glm REQUIRED)   # optional: skipped if glm is vendored inside Libs/
 
 # ---- Your sources ----
 # Collect every .cpp directly inside Libs/ (Render.cpp, Camera.cpp, ...).

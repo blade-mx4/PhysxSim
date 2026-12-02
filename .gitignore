@@ -1,3 +1,5 @@
 test.exe
 ./vscode 
-./build 
+./build
+./Physics 
+run.bat

@@ -53,6 +53,17 @@ struct Platform {
     void draw(GLuint ps) ;
 } ;
 
+struct Cube {
+/*
+Sample Cube to the physx test in the env 
+*/
+    GLuint vbo , vao , ebo  ;
+
+    Cube () ;
+    void draw(GLuint ps ) ;
+
+} ;
+
 
 struct Camera {
     // Everythin with movement  

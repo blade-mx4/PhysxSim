@@ -7,10 +7,12 @@
 int  main (){
     Engine Env ;
     Platform  plat ; 
+    Cube cube ;
 
     Env.Ps() ;
     while (!glfwWindowShouldClose(Env.window)){
         Env.draw();
+        cube.draw(Env.ps);
         cam.Move(Env.window ,Env.ps ) ;
         plat.draw(Env.ps) ;
             
