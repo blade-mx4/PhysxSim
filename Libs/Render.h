@@ -58,7 +58,7 @@ struct Cube {
 Sample Cube to the physx test in the env 
 */
     GLuint vbo , vao , ebo  ;
-
+    glm::mat4 model = glm::mat4(1.0f) ; 
     Cube () ;
     void draw(GLuint ps ) ;
 
@@ -66,8 +66,8 @@ Sample Cube to the physx test in the env
 
 
 struct Camera {
-    // Everythin with movement  
-    /*
+ /*
+Everythin with movement  
 So currently i dont really like the mouse and the movement around the env 
 SO when am cracked enough i would change it 
     */
@@ -83,8 +83,8 @@ SO when am cracked enough i would change it
     bool firstMouse = true ;
     float yaw = -90.0f ;
     float pitch = 0.f ;
-    float lastX = 800.0f / 2.0 ;
-    float lastY = 600.0f /2.0f ;
+    float lastX = static_cast<float>(Engine::W) / 2.0 ;
+    float lastY = static_cast<float>(Engine::H)/2.0f ;
     float fov = 75.0f ; 
 
     

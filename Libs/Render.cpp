@@ -8,7 +8,6 @@
 #include "Render.h"
 
 Camera cam;
-
 // ==================== Engine ================== //
 
 Engine::Engine(){
@@ -69,7 +68,6 @@ void Engine::draw(){
 }
 
 // ================== Platform / Ground ================== //
-
 
 Platform::Platform() {
         float size = 20.0f ; // this code was stolen not me 
@@ -176,18 +174,21 @@ void Pan(GLFWwindow* window, double xposIn, double yposIn){
         cam.pitch = -89.0f;
 
     glm::vec3 front;
-    front.x = cos(glm::radians(cam.yaw)) * cos(glm::radians(cam.pitch));
-    front.y = sin(glm::radians(cam.pitch));
-    front.z = sin(glm::radians(cam.yaw)) * cos(glm::radians(cam.pitch));
-    cam.camFront = glm::normalize(front);
+    if (glfwGetMouseButton(window,GLFW_MOUSE_BUTTON_LEFT)){
+        front.x = cos(glm::radians(cam.yaw)) * cos(glm::radians(cam.pitch));
+        front.y = sin(glm::radians(cam.pitch));
+        front.z = sin(glm::radians(cam.yaw)) * cos(glm::radians(cam.pitch));
+        cam.camFront = glm::normalize(front);
+
+    }
 }
 
 void Scroll(GLFWwindow* window, double xoffset, double yoffset){
     cam.fov -= (float)yoffset;
     if (cam.fov < 1.0f)
         cam.fov = 1.0f;
-    if (cam.fov > 45.0f)
-        cam.fov = 45.0f;
+    if (cam.fov > 150.0f)
+        cam.fov =  150.0f;
 }
 
 Cube::Cube(){
@@ -216,7 +217,7 @@ Cube::Cube(){
         3, 7, 6,   3, 6, 2
     } ;
 
-      glGenVertexArrays(1,&vao) ;
+    glGenVertexArrays(1,&vao) ;
     glGenBuffers(1,&vbo) ;
     glGenBuffers(1,&ebo) ;
 
@@ -239,9 +240,8 @@ Cube::Cube(){
 
 
 void Cube::draw(GLuint ps){
-    glm::mat4 model = glm::mat4(1.0f) ;
-
-    model = glm::translate(model,glm::vec3(1.0,1.0,3.0)) ;
+    // glm::mat4 model = glm::mat4(1.0f) ; //the physics engine would hv to init the pos of the obj first 
+    // model = glm::translate(model,glm::vec3(1.0,1.0,3.0)) ;
     glUniformMatrix4fv(glGetUniformLocation(ps,"model"),1,GL_FALSE,glm::value_ptr(model)) ;
     // glDepthMask(GL_FALSE);
 
