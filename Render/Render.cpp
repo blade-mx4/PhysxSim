@@ -17,7 +17,6 @@ Engine::Engine(){
     if (window == nullptr || !window){
         std::cerr<<"Window Init "<<"\n" ;
         glfwTerminate();
-
     }
     glfwMakeContextCurrent(window);
     glfwSetCursorPosCallback(window, Pan);
@@ -29,7 +28,7 @@ Engine::Engine(){
         std::cout<<"GLEW INIT ERROR"<<"\n" ;
         glfwTerminate();
     }
-    
+    bool foward = false ; 
     glViewport(0,0,W,H) ;
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LEQUAL);
@@ -38,24 +37,27 @@ Engine::Engine(){
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     std::cout<<"Window SuccessFull Init "<<"\n" ;
-    ps = glCreateProgram() ;
+    foward = true ;
+    if (foward == true ){
+        GLuint vs = glCreateShader(GL_VERTEX_SHADER);
+        glShaderSource(vs,1,&vertex_shader,NULL);
+        glCompileShader(vs);
 
+        GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
+        glShaderSource(fs,1,&frag_shader,NULL);
+        glCompileShader(fs);
+
+        
+        ps = glCreateProgram() ;
+        glAttachShader(ps,vs);
+        glAttachShader(ps,fs) ;
+        glLinkProgram(ps);
+    }    
+    // return ps ;
 }
 
-GLuint Engine::Ps(){
-    GLuint vs = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vs,1,&vertex_shader,NULL);
-    glCompileShader(vs);
-
-    GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(fs,1,&frag_shader,NULL);
-    glCompileShader(fs);
-
-    glAttachShader(ps,vs);
-    glAttachShader(ps,fs) ;
-    glLinkProgram(ps);    
-    return ps ;
-}
+// GLuint Engine::Ps(){
+// }
 
 void Engine::draw(){
     glClearColor(.8f,1.f,1.f,1.f); // the teal or cyan color has good lighi 
@@ -239,9 +241,9 @@ Cube::Cube(){
 }
 
 
-void Cube::draw(GLuint ps){
-    // glm::mat4 model = glm::mat4(1.0f) ; //the physics engine would hv to init the pos of the obj first 
-    // model = glm::translate(model,glm::vec3(1.0,1.0,3.0)) ;
+void Cube::draw(GLuint ps ,float pos_x ,float pos_y ,float pos_z ){
+    glm::mat4 model = glm::mat4(1.0f) ; //the physics engine would hv to init the pos of the obj first 
+    model = glm::translate(model,glm::vec3(pos_x,pos_y,pos_z)) ;
     glUniformMatrix4fv(glGetUniformLocation(ps,"model"),1,GL_FALSE,glm::value_ptr(model)) ;
     // glDepthMask(GL_FALSE);
 

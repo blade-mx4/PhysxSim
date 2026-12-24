@@ -1,5 +1,20 @@
 # ninja log v7
-35	114	8192227505089795	C:/Users/Victor/Documents/code/SIM++/build/CMakeFiles/cmake.verify_globs	b027c9d2bc94d06e
-118	2302	8192227505908915	CMakeFiles/app.dir/main.cpp.obj	1b5ab3b3384bb6e3
-126	2716	8192227505997471	CMakeFiles/app.dir/Libs/Render.cpp.obj	b2f8b40a63c45057
-2717	3003	8192227531872847	app.exe	cae8f21adceadea2
+30	93	8198428680634050	C:/Users/Victor/Documents/code/SIM++/build/CMakeFiles/cmake.verify_globs	b027c9d2bc94d06e
+107	34297	8198428681364599	CMakeFiles/app.dir/main.cpp.obj	e557d8c7510d6c81
+758	29505	8194340400146012	CMakeFiles/app.dir/Libs/Render.cpp.obj	bb84a9922893524d
+3330	3624	8198408636894955	app.exe	63191879f662c89e
+118	34429	8198428681577199	CMakeFiles/app.dir/Physics/Physics.cpp.obj	866bdffa3b096a95
+89	567	8198227740940249	build.ninja	267d60eb2cc34487
+89	567	8198227740518783	C:/Users/Victor/Documents/code/SIM++/build/cmake_install.cmake	267d60eb2cc34487
+158	2879	8198388485483128	CMakeFiles/app.dir/RENDER/Render.cpp.obj	af78f00128e1e678
+34393	34485	8198429824102684	C:/Users/Victor/Documents/code/SIM++/build/CMakeFiles/cmake.verify_globs	b027c9d2bc94d06e
+34510	41926	8198429825273593	CMakeFiles/app.dir/main.cpp.obj	e557d8c7510d6c81
+34523	42216	8198429825426764	CMakeFiles/app.dir/Physics/Physics.cpp.obj	866bdffa3b096a95
+42217	42600	8198429902331820	app.exe	63191879f662c89e
+31	105	8198431751041552	C:/Users/Victor/Documents/code/SIM++/build/CMakeFiles/cmake.verify_globs	b027c9d2bc94d06e
+124	5783	8198431751970106	CMakeFiles/app.dir/main.cpp.obj	e557d8c7510d6c81
+134	6423	8198431752071419	CMakeFiles/app.dir/Physics/Physics.cpp.obj	866bdffa3b096a95
+6424	7156	8198431814970404	app.exe	63191879f662c89e
+211	292	8198432182439766	C:/Users/Victor/Documents/code/SIM++/build/CMakeFiles/cmake.verify_globs	b027c9d2bc94d06e
+308	4183	8198432183414072	CMakeFiles/app.dir/Physics/Physics.cpp.obj	866bdffa3b096a95
+4185	4921	8198432222187713	app.exe	63191879f662c89e

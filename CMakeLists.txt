@@ -13,37 +13,71 @@ endif()
 find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(GLEW REQUIRED)
-find_package(glm REQUIRED)   # optional: skipped if glm is vendored inside Libs/
+find_package(glm QUIET)      # optional: falls back to Libs/glm if not installed
+
+# ---- Jolt Physics ----
+# 1) Try an installed copy:  pacman -S mingw-w64-x86_64-joltphysics
+# 2) Otherwise download and build it from source
+find_package(Jolt QUIET CONFIG)
+if(NOT Jolt_FOUND)
+    message(STATUS "Jolt not installed, fetching from GitHub...")
+    include(FetchContent)
+
+    set(TARGET_UNIT_TESTS       OFF CACHE BOOL "" FORCE)
+    set(TARGET_HELLO_WORLD      OFF CACHE BOOL "" FORCE)
+    set(TARGET_PERFORMANCE_TEST OFF CACHE BOOL "" FORCE)
+    set(TARGET_SAMPLES          OFF CACHE BOOL "" FORCE)
+    set(TARGET_VIEWER           OFF CACHE BOOL "" FORCE)
+
+    FetchContent_Declare(
+        JoltPhysics
+        GIT_REPOSITORY https://github.com/jrouwe/JoltPhysics.git
+        GIT_TAG        v5.2.0
+        SOURCE_SUBDIR  Build
+    )
+    FetchContent_MakeAvailable(JoltPhysics)
+    if(NOT TARGET Jolt::Jolt)
+        add_library(Jolt::Jolt ALIAS Jolt)
+    endif()
+endif()
 
 # ---- Your sources ----
-# Collect every .cpp directly inside Libs/ (Render.cpp, Camera.cpp, ...).
-# CONFIGURE_DEPENDS makes CMake re-check the folder on every build,
-# so newly added files are picked up automatically.
-file(GLOB LIB_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/Libs/*.cpp)
-
-# Print what was found so you can verify it in the configure output
-message(STATUS "Libs sources: ${LIB_SOURCES}")
-
-add_executable(app
-    main.cpp
-    ${LIB_SOURCES}
+file(GLOB_RECURSE RENDER_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/RENDER/*.cpp"
+    "${CMAKE_SOURCE_DIR}/Libs/*.cpp"
+)
+file(GLOB_RECURSE PHYSICS_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/Physics/*.cpp"
 )
 
-# Project root makes  #include "Libs/Render.h"  work.
-# Libs/ makes  #include <glm/glm.hpp>  work if glm lives in Libs/glm.
+# Exclude third-party header-only/source trees if present under Libs/ or RENDER/
+list(FILTER RENDER_SOURCES EXCLUDE REGEX ".*/(glm|stb|glad|KHR)/.*")
+
+message(STATUS "RENDER sources: ${RENDER_SOURCES}")
+message(STATUS "Physics sources: ${PHYSICS_SOURCES}")
+
+add_executable(app
+    "${CMAKE_SOURCE_DIR}/main.cpp"
+    ${RENDER_SOURCES}
+    ${PHYSICS_SOURCES}
+)
+
 target_include_directories(app PRIVATE
-    ${CMAKE_SOURCE_DIR}
-    ${CMAKE_SOURCE_DIR}/Libs
+    "${CMAKE_SOURCE_DIR}"
+    "${CMAKE_SOURCE_DIR}/RENDER"
+    "${CMAKE_SOURCE_DIR}/Physics"
+    "${CMAKE_SOURCE_DIR}/Libs"
 )
 
 target_link_libraries(app PRIVATE
     OpenGL::GL
     glfw
     GLEW::GLEW
+    Jolt::Jolt
 )
 
 if(glm_FOUND)
     target_link_libraries(app PRIVATE glm::glm)
 else()
-    message(STATUS "glm package not found, assuming it is inside Libs/")
+    message(STATUS "glm package not found, using local include path if present")
 endif()

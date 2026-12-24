@@ -38,7 +38,7 @@ struct Engine {
     )" ;
 
     Engine() ;
-    GLuint Ps() ; // compilin of all shaders from program shader to vertex and frag shader 
+    // GLuint Ps() ; // compilin of all shaders from program shader to vertex and frag shader 
     void draw() ;
     
 } ;
@@ -58,9 +58,9 @@ struct Cube {
 Sample Cube to the physx test in the env 
 */
     GLuint vbo , vao , ebo  ;
-    glm::mat4 model = glm::mat4(1.0f) ; 
+    // glm::mat4 model = glm::mat4(1.0f) ; 
     Cube () ;
-    void draw(GLuint ps ) ;
+    void draw(GLuint ps ,float pos_x ,float pos_y ,float pos_z) ;
 
 } ;
 
