@@ -57,20 +57,35 @@ Physics::Physics() { // learnt to use class initalizer list to add parameters to
 
 	physics.Init(cMaxBodies, cNumBodyMutexes, cMaxBodyPairs, cMaxContactConstraints, broad_phase_layer_interface, object_vs_broadphase_layer_filter, object_vs_object_layer_filter);
     physics.SetGravity(JPH::Vec3(0.0f, -9.81f ,0.0f)) ; //setting gravity in the env 
-    
-    BoxCube = JPH::BodyCreationSettings (
-        new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)) , // collision shape around the shape in the world 
-        JPH::RVec3(0.0, 112.0, 0.0), // position  of the shape 
+
+        
+    EnvFloor = JPH::BodyCreationSettings(
+        new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)) ,
+        JPH::RVec3(0.0, -1.0 , 0.0), // position  of the shape 
         JPH::Quat::sIdentity(),   // rotation 
-        JPH::EMotionType::Dynamic, 
+        JPH::EMotionType::Static, // Motion Type   
+        Layers::NON_MOVING 
+    ) ;
+    FloorID = body_interface.CreateAndAddBody(EnvFloor ,JPH::EActivation::DontActivate) ;
+    
+}
+
+
+JPH::BodyCreationSettings OBJect::CreateOBJ(){
+  
+    OBJ = JPH::BodyCreationSettings(
+        new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)) ,
+        JPH::RVec3(0.0, 12.0, 0.0), // position  of the shape 
+        JPH::Quat::sIdentity(),   // rotation 
+        JPH::EMotionType::Dynamic, // Motion Type   
         Layers::MOVING 
     ) ;
-
+    return OBJ ; 
 }
 
 
-JPH::BodyID Physics::simBox(){
-    cube_id = body_interface.CreateAndAddBody(BoxCube ,JPH::EActivation::Activate) ; 
-    body_interface.SetLinearVelocity(cube_id ,JPH::Vec3(0.0f,5.0f,0.0f)) ;
-    return cube_id ; 
-}
+JPH::BodyID OBJect::SimBody(Physics &phy){
+    OBJ_ID = phy.body_interface.CreateAndAddBody(OBJ,JPH::EActivation::Activate);
+    phy.body_interface.SetLinearVelocity(OBJ_ID,JPH::Vec3(OBJ_velocity)) ;
+    return OBJ_ID ;
+} ; 

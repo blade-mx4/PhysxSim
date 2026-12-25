@@ -69,11 +69,10 @@ class ObjectVsBroadPhaseLayerFilterImpl : public JPH::ObjectVsBroadPhaseLayerFil
 };
 
 
-struct JoltRuntime {
+struct JoltRuntime { /* Would hv to add Deconstructors and use smart pointers */
 	JoltRuntime() ;
 	// ~JoltRuntime() ;
 } ;
-
 
 
 class Physics {
@@ -88,8 +87,8 @@ class Physics {
 
 
 		Physics() ;
-		// ~Physics() ;
-		JPH::BodyID simBox() ;
+		// ~Physics() ; // coming for u later 
+		// JPH::BodyID simBox() ;
 
 	private : 
 		static constexpr JPH::uint cMaxBodies{1024} ;
@@ -100,9 +99,25 @@ class Physics {
 		static constexpr int cMaxJobs{2048} ;
 		static constexpr int  cMaxPhysicsBarriers{8} ;
 		
-
+		JPH::BodyCreationSettings EnvFloor{} ;
+		JPH::BodyID FloorID{} ;
 		BPLayerInterfaceImpl broad_phase_layer_interface ;
 		ObjectVsBroadPhaseLayerFilterImpl object_vs_broadphase_layer_filter;
 		ObjectLayerPairFilterImpl object_vs_object_layer_filter;
 		
 } ;
+
+  
+class OBJect { // class to load objects 
+	public : 
+		JPH::BodyID OBJ_ID{} ;
+		JPH::Vec3 Pos{} ; //  Object Inital Position  
+		JPH::Vec3 OBJ_velocity{} ;
+		
+		JPH::BodyCreationSettings CreateOBJ() ;
+		JPH::BodyID SimBody(Physics &phy ) ;
+	private : 
+		JPH::BodyCreationSettings OBJ{} ;
+		
+} ;
+

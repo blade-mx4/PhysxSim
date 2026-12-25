@@ -1,6 +1,7 @@
 #include<iostream>
 #include<GL/glew.h>
 #include<GLFW/glfw3.h> 
+#include <Jolt/Jolt.h>
 #include "Render/Render.h"
 #include "Physics/Physics.h"
 
@@ -10,10 +11,15 @@ int  main (){
     Platform  plat ; 
     Cube cube ; 
     Physics phy ;
-    
+// for Cube // 
+    OBJect obj  ;
 
-    phy.simBox() ; // box Creation outside the loop obviously
+    obj.Pos = JPH::Vec3(0.0 ,11.0 ,0.0) ;
+    obj.OBJ_velocity = JPH::Vec3(0.0 ,2.0 ,0.0) ;
     
+    obj.CreateOBJ();
+    obj.SimBody(phy) ;
+
     constexpr float dt = 1.0f / 60.0f;
     float accumulator = 0.0f;
 
@@ -30,7 +36,7 @@ int  main (){
         }
 
         
-        JPH::RVec3 pos = phy.body_interface.GetCenterOfMassPosition(phy.cube_id);
+        JPH::RVec3 pos = phy.body_interface.GetCenterOfMassPosition(obj.OBJ_ID);
         cube.draw(Env.ps, float(pos.GetX()), float(pos.GetY()), float(pos.GetZ()));
 
 

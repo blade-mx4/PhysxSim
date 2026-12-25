@@ -116,6 +116,7 @@ Platform::Platform() {
 
 void Platform::draw(GLuint ps){
     glm::mat4 model = glm::mat4(1.0f) ;
+    model = glm::translate(model,glm::vec3(0.0,-1.0,0.0)) ; // this matches the same cord in the physics ground
     glUniformMatrix4fv(glGetUniformLocation(ps,"model"),1,GL_FALSE,glm::value_ptr(model)) ;
     glDepthMask(GL_FALSE);
 
