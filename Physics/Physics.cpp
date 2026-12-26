@@ -60,8 +60,8 @@ Physics::Physics() { // learnt to use class initalizer list to add parameters to
 
         
     EnvFloor = JPH::BodyCreationSettings(
-        new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)) ,
-        JPH::RVec3(0.0, -1.0 , 0.0), // position  of the shape 
+        new JPH::BoxShape(JPH::Vec3(FLOOR_HALFs, 0.5f, FLOOR_HALFs)) ,
+        JPH::RVec3(0.0, FLOOR_TOPs -0.5f , 0.0), // position  of the shape 
         JPH::Quat::sIdentity(),   // rotation 
         JPH::EMotionType::Static, // Motion Type   
         Layers::NON_MOVING 
@@ -75,17 +75,20 @@ JPH::BodyCreationSettings OBJect::CreateOBJ(){
   
     OBJ = JPH::BodyCreationSettings(
         new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)) ,
-        JPH::RVec3(0.0, 12.0, 0.0), // position  of the shape 
-        JPH::Quat::sIdentity(),   // rotation 
+        JPH::RVec3(Pos),             // position  of the shape 
+        JPH::Quat::sIdentity(),     // rotation 
         JPH::EMotionType::Dynamic, // Motion Type   
         Layers::MOVING 
     ) ;
+    OBJ.mRestitution = {} ;
+    OBJ.mFriction = {} ;
     return OBJ ; 
+   
 }
 
 
 JPH::BodyID OBJect::SimBody(Physics &phy){
     OBJ_ID = phy.body_interface.CreateAndAddBody(OBJ,JPH::EActivation::Activate);
-    phy.body_interface.SetLinearVelocity(OBJ_ID,JPH::Vec3(OBJ_velocity)) ;
+    phy.body_interface.SetLinearVelocity(OBJ_ID,JPH::Vec3(OBJ_Velocity)) ;
     return OBJ_ID ;
 } ; 

@@ -12,6 +12,9 @@
 #include<glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
+constexpr float FLOOR_HALFs= 25.0f ; 
+constexpr float FLOOR_TOPs = 1.4f ;
+
 namespace Layers{
 	static constexpr JPH::ObjectLayer NON_MOVING = 0 ; 
 	static constexpr JPH::ObjectLayer MOVING = 1 ; 
@@ -110,9 +113,11 @@ class Physics {
   
 class OBJect { // class to load objects 
 	public : 
-		JPH::BodyID OBJ_ID{} ;
-		JPH::Vec3 Pos{} ; //  Object Inital Position  
-		JPH::Vec3 OBJ_velocity{} ;
+		JPH::Vec3 Pos{} ; //  Object Inital Position
+		JPH::BodyID OBJ_ID{} ;  
+		JPH::Vec3 OBJ_Velocity{} ;
+		const float OBJ_Restitution {} ; // the resoltuion of the obj after contact with the body 
+		const float OBJ_Friction{} ;	// the friction of the body  ;
 		
 		JPH::BodyCreationSettings CreateOBJ() ;
 		JPH::BodyID SimBody(Physics &phy ) ;

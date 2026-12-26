@@ -19,8 +19,8 @@ Engine::Engine(){
         glfwTerminate();
     }
     glfwMakeContextCurrent(window);
-    glfwSetCursorPosCallback(window, Pan);
-    glfwSetScrollCallback(window,Scroll);
+    glfwSetCursorPosCallback(window,&cam.Pan); //<- finally put it in here after all the rucus 
+    glfwSetScrollCallback(window,&cam.Scroll);
     
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSwapInterval(0); // not sure if this is vsync 
@@ -72,8 +72,8 @@ void Engine::draw(){
 // ================== Platform / Ground ================== //
 
 Platform::Platform() {
-        float size = 20.0f ; // this code was stolen not me 
-        int divisions = 40 ;
+        float size = 2.0f * FLOOR_HALF ;  // this code was stolen not me 
+        int divisions = static_cast<int>(size * 2.0f) ;
         float half = size / 2.0f;
         std::vector<float> vertices = {
             -half, 0, -half,   half, 0, -half,   half, 0, half,
@@ -116,7 +116,8 @@ Platform::Platform() {
 
 void Platform::draw(GLuint ps){
     glm::mat4 model = glm::mat4(1.0f) ;
-    model = glm::translate(model,glm::vec3(0.0,-1.0,0.0)) ; // this matches the same cord in the physics ground
+    model = glm::translate(model,glm::vec3(0.0,FLOOR_TOP,0.0)) ; // this matches the same cord in the physics ground
+    model = glm::scale(model,glm::vec3(2.0f * CUBE_HALF )) ;
     glUniformMatrix4fv(glGetUniformLocation(ps,"model"),1,GL_FALSE,glm::value_ptr(model)) ;
     glDepthMask(GL_FALSE);
 
@@ -147,7 +148,7 @@ void Camera::Move(GLFWwindow *window ,GLuint ps ){
         view = glm::lookAt(camPos,camPos+camFront,camUp);
         glUniformMatrix4fv(glGetUniformLocation(ps,"view"),1,GL_FALSE,glm::value_ptr(view));
 }
-void Pan(GLFWwindow* window, double xposIn, double yposIn){
+void Camera::Pan(GLFWwindow* window, double xposIn, double yposIn){
     float xpos = static_cast<float>(xposIn);
     float ypos = static_cast<float>(yposIn);
 
@@ -186,12 +187,13 @@ void Pan(GLFWwindow* window, double xposIn, double yposIn){
     }
 }
 
-void Scroll(GLFWwindow* window, double xoffset, double yoffset){
+void Camera::Scroll(GLFWwindow* window, double xoffset, double yoffset){
     cam.fov -= (float)yoffset;
-    if (cam.fov < 1.0f)
+    if (cam.fov < 1.0f){
         cam.fov = 1.0f;
-    if (cam.fov > 150.0f)
-        cam.fov =  150.0f;
+    }
+    if (cam.fov > 150.0f){ 
+        cam.fov =  150.0f;}
 }
 
 Cube::Cube(){
@@ -245,6 +247,7 @@ Cube::Cube(){
 void Cube::draw(GLuint ps ,float pos_x ,float pos_y ,float pos_z ){
     glm::mat4 model = glm::mat4(1.0f) ; //the physics engine would hv to init the pos of the obj first 
     model = glm::translate(model,glm::vec3(pos_x,pos_y,pos_z)) ;
+    std::cout<<pos_y<<"\n";
     glUniformMatrix4fv(glGetUniformLocation(ps,"model"),1,GL_FALSE,glm::value_ptr(model)) ;
     // glDepthMask(GL_FALSE);
 

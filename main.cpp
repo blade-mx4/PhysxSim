@@ -15,7 +15,7 @@ int  main (){
     OBJect obj  ;
 
     obj.Pos = JPH::Vec3(0.0 ,11.0 ,0.0) ;
-    obj.OBJ_velocity = JPH::Vec3(0.0 ,2.0 ,0.0) ;
+    obj.OBJ_Velocity = JPH::Vec3(0.0 ,2.0 ,0.0) ;
     
     obj.CreateOBJ();
     obj.SimBody(phy) ;
@@ -37,7 +37,7 @@ int  main (){
 
         
         JPH::RVec3 pos = phy.body_interface.GetCenterOfMassPosition(obj.OBJ_ID);
-        cube.draw(Env.ps, float(pos.GetX()), float(pos.GetY()), float(pos.GetZ()));
+        cube.draw(Env.ps, static_cast<float>(pos.GetX()), static_cast<float>(pos.GetY()), static_cast<float>(pos.GetZ()));
 
 
 

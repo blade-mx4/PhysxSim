@@ -1,16 +1,13 @@
 #pragma  once 
-#include<iostream>
 #include<GL/glew.h>
 #include<GLFW/glfw3.h>
 #include<glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp> 
 /*
 Would probably move to classes 
 */
-
-void Pan(GLFWwindow* window, double xpos, double ypos);
-void Scroll(GLFWwindow* window, double xoffset, double yoffset); // brute force not doin some complex shit 
+constexpr float FLOOR_HALF= 25.0f ; 
+constexpr float FLOOR_TOP = 1.4f ;
+constexpr float CUBE_HALF  = 1.0f; 
 
 struct Engine {
     static const GLuint W = 800  ; 
@@ -89,7 +86,10 @@ SO when am cracked enough i would change it
 
     
     void Move(GLFWwindow *window , GLuint ps ) ;
-} ;
+    static void Pan(GLFWwindow* window, double xpos, double ypos);
+    static void Scroll(GLFWwindow* window, double xoffset, double yoffset); // brute force not doin some complex shit 
 
+
+} ;
 
 extern Camera cam ;
