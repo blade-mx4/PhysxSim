@@ -7,6 +7,7 @@
 #include <Jolt/Core/JobSystemThreadPool.h>
 #include <Jolt/Physics/PhysicsSettings.h>
 #include <Jolt/Physics/PhysicsSystem.h>
+#include <Jolt/Physics/Collision/Shape/SphereShape.h>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
 // #include<glm/glm.hpp>
@@ -70,25 +71,31 @@ Physics::Physics() { // learnt to use class initalizer list to add parameters to
     
 }
 
+// ================= Body Adding Later ==================== //
+/*
+*Under Development 
+*/
 
 JPH::BodyCreationSettings OBJect::CreateOBJ(){
-  
+    
     OBJ = JPH::BodyCreationSettings(
         new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)) ,
         JPH::RVec3(Pos),             // position  of the shape 
         JPH::Quat::sIdentity(),     // rotation 
         JPH::EMotionType::Dynamic, // Motion Type   
         Layers::MOVING 
-    ) ;
-    OBJ.mRestitution = {} ;
-    OBJ.mFriction = {} ;
+    );
+
+    OBJ.mRestitution =  OBJ_Restitution ;
+    OBJ.mFriction = OBJ_Friction ;
+    OBJ.mLinearDamping = OBJ_LinearDamp ;
     return OBJ ; 
    
 }
 
 
-JPH::BodyID OBJect::SimBody(Physics &phy){
-    OBJ_ID = phy.body_interface.CreateAndAddBody(OBJ,JPH::EActivation::Activate);
-    phy.body_interface.SetLinearVelocity(OBJ_ID,JPH::Vec3(OBJ_Velocity)) ;
+JPH::BodyID OBJect::SimBody(Physics *phy){
+    OBJ_ID = phy->body_interface.CreateAndAddBody(OBJ,JPH::EActivation::Activate);
+    phy->body_interface.SetLinearVelocity(OBJ_ID,JPH::Vec3(OBJ_Velocity)) ;
     return OBJ_ID ;
 } ; 

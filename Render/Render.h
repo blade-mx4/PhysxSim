@@ -5,6 +5,7 @@
 /*
 Would probably move to classes 
 */
+
 constexpr float FLOOR_HALF= 25.0f ; 
 constexpr float FLOOR_TOP = 1.4f ;
 constexpr float CUBE_HALF  = 1.0f; 
@@ -57,7 +58,7 @@ Sample Cube to the physx test in the env
     GLuint vbo , vao , ebo  ;
     // glm::mat4 model = glm::mat4(1.0f) ; 
     Cube () ;
-    void draw(GLuint ps ,float pos_x ,float pos_y ,float pos_z) ;
+    void draw(GLuint ps ,double pos_x ,double pos_y ,double pos_z) ;
 
 } ;
 
@@ -68,9 +69,9 @@ Everythin with movement
 So currently i dont really like the mouse and the movement around the env 
 SO when am cracked enough i would change it 
     */
-    glm::vec3 camPos = glm::vec3(.0f,5.0f,5.0f) ;
-    glm::vec3 camFront = glm::vec3(.0f,.0f,-1.0f);
-    glm::vec3 camUp = glm::vec3(.0f,1.f,0.0f);
+    glm::vec3 camPos = glm::vec3(0.0f,5.0f,5.0f) ;
+    glm::vec3 camFront = glm::vec3(0.0f,0.0f,-1.0f);
+    glm::vec3 camUp = glm::vec3(0.0f,1.f,0.0f);
     
     glm::mat4 view = glm::mat4(1.0f);
 

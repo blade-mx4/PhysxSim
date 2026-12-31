@@ -12,6 +12,7 @@ Camera cam;
 
 Engine::Engine(){
     glfwInit(); 
+    glfwWindowHint(GLFW_SAMPLES ,4); // enabling msaa 
     window = glfwCreateWindow(W,H,"SIM WINDOW ",NULL,NULL);
 
     if (window == nullptr || !window){
@@ -31,6 +32,7 @@ Engine::Engine(){
     bool foward = false ; 
     glViewport(0,0,W,H) ;
     glEnable(GL_DEPTH_TEST);
+    glEnable(GL_MULTISAMPLE) ; //enabling msaa 
     glDepthFunc(GL_LEQUAL);
     glEnable(GL_POLYGON_OFFSET_FILL);
     glPolygonOffset(1.0f, 1.0f);
@@ -46,7 +48,7 @@ Engine::Engine(){
         GLuint fs = glCreateShader(GL_FRAGMENT_SHADER);
         glShaderSource(fs,1,&frag_shader,NULL);
         glCompileShader(fs);
-
+        
         
         ps = glCreateProgram() ;
         glAttachShader(ps,vs);
@@ -196,6 +198,8 @@ void Camera::Scroll(GLFWwindow* window, double xoffset, double yoffset){
         cam.fov =  150.0f;}
 }
 
+// ==== Cube To Test Engine ==== // 
+
 Cube::Cube(){
     
     GLfloat cube [] = {
@@ -244,7 +248,7 @@ Cube::Cube(){
 }
 
 
-void Cube::draw(GLuint ps ,float pos_x ,float pos_y ,float pos_z ){
+void Cube::draw(GLuint ps ,double pos_x ,double  pos_y ,double pos_z ){
     glm::mat4 model = glm::mat4(1.0f) ; //the physics engine would hv to init the pos of the obj first 
     model = glm::translate(model,glm::vec3(pos_x,pos_y,pos_z)) ;
     std::cout<<pos_y<<"\n";

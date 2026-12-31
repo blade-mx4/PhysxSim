@@ -116,11 +116,12 @@ class OBJect { // class to load objects
 		JPH::Vec3 Pos{} ; //  Object Inital Position
 		JPH::BodyID OBJ_ID{} ;  
 		JPH::Vec3 OBJ_Velocity{} ;
-		const float OBJ_Restitution {} ; // the resoltuion of the obj after contact with the body 
-		const float OBJ_Friction{} ;	// the friction of the body  ;
+		float OBJ_Restitution {} ;   // the resoltuion of the obj after contact with the body 
+		float OBJ_Friction{} ;		// the friction of the body  ;
+		float OBJ_LinearDamp{} ;   //
 		
 		JPH::BodyCreationSettings CreateOBJ() ;
-		JPH::BodyID SimBody(Physics &phy ) ;
+		JPH::BodyID SimBody(Physics *phy ) ;
 	private : 
 		JPH::BodyCreationSettings OBJ{} ;
 		
